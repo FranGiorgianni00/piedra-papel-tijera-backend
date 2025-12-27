@@ -1,0 +1,31 @@
+ const express = require('express');
+const router = express.Router();
+
+let gamerooms = [];
+
+// Ruta para crear una gameroom
+router.post('/', (req, res) => {
+  console.log('POST /api/gamerooms', req.body);
+  const newRoom = { id: gamerooms.length + 1, ...req.body };
+  gamerooms.push(newRoom);
+  res.status(201).json(newRoom);
+});
+
+// Ruta para obtener todas las gamerooms
+router.get('/', (req, res) => {
+  res.json(gamerooms);
+});
+
+// Ruta para que un jugador se una a una gameroom
+router.post('/:id/join', (req, res) => {
+  const roomId = parseInt(req.params.id);
+  const room = gamerooms.find(r => r.id === roomId);
+  if (room) {
+    res.json({ message: `Te uniste a la gameroom ${roomId}` });
+  } else {
+    res.status(404).json({ message: 'Gameroom no encontrada' });
+  }
+});
+
+module.exports = router;
+

@@ -1,0 +1,7 @@
+ # Piedra, Papel o Tijera Online
+
+## Cómo usar la API
+
+### Crear una sala
+```bash
+curl -X POST http://<tu-url>/api/gamerooms
